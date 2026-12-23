@@ -6,7 +6,7 @@ How the tool is built, tested and laid out. For what it does and how to use or d
 ## One app, one engine
 
 A preact bundle (`src/ui`) that draws its own frame and needs no backend at all, so it runs
-anywhere: a laptop, a share, a tenant, GitHub Pages. Everything that decides a number is in `lib/`:
+anywhere: a laptop, a share, a tenant, a web server. Everything that decides a number is in `lib/`:
 the engine, the string catalogue, the scenario edits, the formatters, the diagram geometry, the
 workbook writer. `src/ui` is the drawing, and nothing else.
 
@@ -39,10 +39,21 @@ npm run package:html   # the same thing as one .html file -- no server, no insta
 1. Bump `version` in `package.json` **and** `cumulocity.json` (the standalone manifest — it is easy
    to miss), then `npm install --package-lock-only`.
 2. Run the two checks above.
-3. Merge to `main`. `.github/workflows/pages.yml` runs the tests and the typecheck again and
-   publishes the app to GitHub Pages.
+3. Merge to `main`. `.github/workflows/deploy.yml` runs the tests and the typecheck again and puts
+   the app live at <https://cumulocity-message.calculator.presales-c8y.de>, without an approval
+   step. To go back, re-run the older version's run of that workflow.
 4. `npm run package && npm run package:html`, then `gh release create v<version>` with the two files
    from `dist-package/` attached.
+
+### The hosted site
+
+It runs on the SAP pricing calculator's VM, for Cumulocity employees only: Keycloak accepts Google
+sign-ins from `cumulocity.com` there and nothing else. The login, the DNS record and the AWS role are
+in `deploy/` of [c8y-sap-pricing-calculator](https://github.com/Cumulocity-IoT/c8y-sap-pricing-calculator);
+this repository only uploads files (`deploy/upload.sh`). The GitHub environment `message-calculator`
+accepts the `main` branch only and names the AWS role in its variable `DEPLOY_ROLE`; that role trusts nothing but that environment.
+
+`HOSTED=1 npm run build` is the build for that site: its security policy allows no inline script.
 
 ### The single-file build
 

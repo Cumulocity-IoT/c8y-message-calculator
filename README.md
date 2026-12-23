@@ -11,8 +11,8 @@ Three ways, all the same tool:
 
 | | How | Needs |
 |---|---|---|
-| **Online** | <https://mstoffel-sag.github.io/c8y-message-calculator/> | a browser |
-| **Offline, or to send to someone** | download `message-calculator-standalone-<version>.html` from the [latest release](https://github.com/mstoffel-sag/c8y-message-calculator/releases/latest) and double-click it | a browser — no install, no server |
+| **Online** | <https://cumulocity-message.calculator.presales-c8y.de> | a Cumulocity Google account; nobody else gets in |
+| **Offline, or to send to someone** | download `message-calculator-standalone-<version>.html` from the [latest release](https://github.com/Cumulocity-IoT/c8y-message-calculator/releases/latest) and double-click it | read access to this repository for the download, then a browser — no install, no server |
 | **Inside a Cumulocity tenant** | deploy it once (below), then open it from the application switcher | a tenant account |
 
 Nothing is uploaded anywhere: every figure is computed in the browser, and scenarios are kept in
@@ -73,7 +73,7 @@ The page is in **English or German**, with a light and a dark theme, switched in
 The tool is a self-contained page that draws its own frame, and it can be hosted in a tenant as a web
 application, opening at `/apps/message-calculator-standalone/`. Download
 `message-calculator-standalone-<version>.zip` from the
-[latest release](https://github.com/mstoffel-sag/c8y-message-calculator/releases/latest), or build it
+[latest release](https://github.com/Cumulocity-IoT/c8y-message-calculator/releases/latest), or build it
 with `npm run package`.
 
 **Upload in the browser:** Administration → Ecosystem → Applications → **Add application** →
