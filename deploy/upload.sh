@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export AWS_REGION=${AWS_REGION:-eu-north-1} AWS_PAGER=""
-HOST=cumulocity-message.calculator.presales-c8y.de
+HOST=cumulocity-message-calculator.presales-c8y.de
 VM_USER=message-calculator
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 

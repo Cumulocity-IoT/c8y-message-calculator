@@ -11,7 +11,7 @@ Three ways, all the same tool:
 
 | | How | Needs |
 |---|---|---|
-| **Online** | <https://cumulocity-message.calculator.presales-c8y.de> | a Cumulocity Google account; nobody else gets in |
+| **Online** | <https://cumulocity-message-calculator.presales-c8y.de> | a Cumulocity Google account; nobody else gets in |
 | **Offline, or to send to someone** | download `message-calculator-standalone-<version>.html` from the [latest release](https://github.com/Cumulocity-IoT/c8y-message-calculator/releases/latest) and double-click it | read access to this repository for the download, then a browser — no install, no server |
 | **Inside a Cumulocity tenant** | deploy it once (below), then open it from the application switcher | a tenant account |
 

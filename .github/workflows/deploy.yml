@@ -1,5 +1,5 @@
 # Puts the app live on every push to main, for Cumulocity employees only:
-# https://cumulocity-message.calculator.presales-c8y.de
+# https://cumulocity-message-calculator.presales-c8y.de
 #
 # The site, its Google sign-in and the AWS role are set up in
 # Cumulocity-IoT/c8y-sap-pricing-calculator, folder deploy/. The role can
@@ -56,7 +56,7 @@ jobs:
     # The AWS role trusts this environment, which accepts the main branch only.
     environment:
       name: message-calculator
-      url: https://cumulocity-message.calculator.presales-c8y.de
+      url: https://cumulocity-message-calculator.presales-c8y.de
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8

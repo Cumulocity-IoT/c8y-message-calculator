@@ -40,7 +40,7 @@ npm run package:html   # the same thing as one .html file -- no server, no insta
    to miss), then `npm install --package-lock-only`.
 2. Run the two checks above.
 3. Merge to `main`. `.github/workflows/deploy.yml` runs the tests and the typecheck again and puts
-   the app live at <https://cumulocity-message.calculator.presales-c8y.de>, without an approval
+   the app live at <https://cumulocity-message-calculator.presales-c8y.de>, without an approval
    step. To go back, re-run the older version's run of that workflow.
 4. `npm run package && npm run package:html`, then `gh release create v<version>` with the two files
    from `dist-package/` attached.
