@@ -25,6 +25,15 @@ const options = {
 
 function copyStatic() {
   copyFileSync(resolve(root, 'src/ui/index.html'), resolve(out, 'index.html'));
+  // The hosted site's security policy allows no inline script, so there the
+  // theme script is a file. Still blocking, so still before first paint.
+  if (process.env.HOSTED === '1') {
+    const html = readFileSync(resolve(out, 'index.html'), 'utf8');
+    const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    if (inline.length !== 1) throw new Error(`expected one inline script in index.html, found ${inline.length}`);
+    writeFileSync(resolve(out, 'theme.js'), inline[0][1]);
+    writeFileSync(resolve(out, 'index.html'), html.replace(inline[0][0], '<script src="theme.js"></script>'));
+  }
   copyFileSync(resolve(root, 'src/ui/styles.css'), resolve(out, 'styles.css'));
   copyFileSync(resolve(root, 'src/ui/icon.svg'), resolve(out, 'icon.svg'));
 

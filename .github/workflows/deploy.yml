@@ -1,0 +1,70 @@
+# Puts the app live on every push to main, for Cumulocity employees only:
+# https://cumulocity-message-calculator.presales-c8y.de
+#
+# The site, its Google sign-in and the AWS role are set up in
+# Cumulocity-IoT/c8y-sap-pricing-calculator, folder deploy/. The role can
+# replace this app's files on that VM and nothing else.
+# To go back to an older version, re-run that version's run of this workflow.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One at a time, and never stopped halfway through an upload.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Kept apart from the deployment, so no npm package runs with AWS access.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # The version the repo is developed and tested on.
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # The gate, not just the build: a green page that reports wrong numbers is
+      # worse than no page.
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          HOSTED: '1'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    # The AWS role trusts this environment, which accepts the main branch only.
+    environment:
+      name: message-calculator
+      url: https://cumulocity-message-calculator.presales-c8y.de
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE }} # a variable of the environment
+          aws-region: eu-north-1
+      - run: bash deploy/upload.sh
