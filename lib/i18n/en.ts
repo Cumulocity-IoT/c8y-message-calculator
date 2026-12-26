@@ -28,6 +28,7 @@ export const en = {
   'app.stat.toFix': '{count} to fix',
   'app.expert': 'Expert mode',
   'app.expert.title': 'Shows how the results were reached: the nine counters, the storage breakdown, the design and the JSON payloads.',
+  'app.signOut': 'Sign out',
   'app.theme': 'Theme',
   'app.theme.system': 'System',
   'app.theme.light': 'Light',

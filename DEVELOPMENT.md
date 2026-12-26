@@ -53,7 +53,8 @@ in `deploy/` of [c8y-sap-pricing-calculator](https://github.com/Cumulocity-IoT/c
 this repository only uploads files (`deploy/upload.sh`). The GitHub environment `message-calculator`
 accepts the `main` branch only and names the AWS role in its variable `DEPLOY_ROLE`; that role trusts nothing but that environment.
 
-`HOSTED=1 npm run build` is the build for that site: its security policy allows no inline script.
+`HOSTED=1 npm run build` is the build for that site: its security policy allows no inline script, and
+it shows a sign-out button.
 
 ### The single-file build
 
