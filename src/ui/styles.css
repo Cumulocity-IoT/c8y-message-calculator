@@ -380,6 +380,17 @@ button.primary:hover { background: var(--panel); color: var(--accent); }
 .ghost.sign-out { border-color: var(--line); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .ghost.sign-out:hover { border-color: var(--brand); color: var(--accent); }
 .ghost.sign-out:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+/* Top right at every width. Below 1050px the stats leave the first row to it;
+   on a phone it sits beside the logo. The flex-basis is what sends the rest down. */
+@media (max-width: 1050px) {
+  .topbar-inner > .logo { order: -3; }
+  .topbar-inner > .brand { order: -2; flex: 1 1 calc(100% - 240px); }
+  .topbar-inner > .sign-out { order: -1; }
+}
+@media (max-width: 620px) {
+  .topbar-inner > .brand { order: -1; flex-basis: 100%; }
+  .topbar-inner > .sign-out { order: -2; margin-left: auto; }
+}
 /* Six verbs now. They wrap inside the group rather than splitting across the
    bar, so a narrow window gets two tidy rows of verbs instead of four of them
    on one line and two stranded under the scenario name. */

@@ -174,6 +174,14 @@ function Wizard({ locale, onLocale }: { locale: Locale; onLocale: (next: Locale)
             {t('app.expert')}
           </label>
 
+          {/* The hosting side answers both paths. The start page would be the
+              wrong place to land: it leads to Google, which signs straight in again. */}
+          {signOut && (
+            <a class="ghost sign-out" href="/oauth2/sign_out?rd=%2Fsigned-out">
+              {t('app.signOut')}
+            </a>
+          )}
+
           {/* Every verb that acts on the scenario, in one group and on every
               step. The wizard's own bottom bar is the wrong home: it is for
               moving between steps, and it put Load example and Reset on step
@@ -259,13 +267,6 @@ function Wizard({ locale, onLocale }: { locale: Locale; onLocale: (next: Locale)
           </label>
 
           <LocaleSwitch key="locale" locale={locale} onChange={onLocale} />
-          {/* The hosting side answers both paths. The start page would be the
-              wrong place to land: it leads to Google, which signs straight in again. */}
-          {signOut && (
-            <a class="ghost sign-out" href="/oauth2/sign_out?rd=%2Fsigned-out">
-              {t('app.signOut')}
-            </a>
-          )}
         </div>
 
         <div class="rail">
