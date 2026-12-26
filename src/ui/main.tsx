@@ -44,6 +44,10 @@ import { Findings } from './Results.js';
 import { Logo } from './Logo.js';
 import { compact, nf1 } from './format.js';
 
+/** Set by the build for the hosted site (HOSTED=1); every other copy has no login to leave. */
+declare const __SIGN_OUT__: boolean;
+const signOut = typeof __SIGN_OUT__ !== 'undefined' && __SIGN_OUT__;
+
 /**
  * Exported so a test can render the frame, not only the steps. The picker, the
  * running total and the step rail all live out here, and until this was
@@ -255,6 +259,13 @@ function Wizard({ locale, onLocale }: { locale: Locale; onLocale: (next: Locale)
           </label>
 
           <LocaleSwitch key="locale" locale={locale} onChange={onLocale} />
+          {/* The hosting side answers both paths. The start page would be the
+              wrong place to land: it leads to Google, which signs straight in again. */}
+          {signOut && (
+            <a class="ghost sign-out" href="/oauth2/sign_out?rd=%2Fsigned-out">
+              {t('app.signOut')}
+            </a>
+          )}
         </div>
 
         <div class="rail">

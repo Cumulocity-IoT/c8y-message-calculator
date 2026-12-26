@@ -21,6 +21,8 @@ const options = {
   sourcemap: true,
   logLevel: 'info',
   loader: { '.css': 'css' },
+  // The sign-out button, for the site behind a login: see DEVELOPMENT.md.
+  define: { __SIGN_OUT__: String(process.env.HOSTED === '1') },
 };
 
 function copyStatic() {

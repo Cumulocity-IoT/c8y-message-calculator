@@ -29,6 +29,7 @@ export const de: Record<Key, string> = {
   'app.stat.toFix': '{count} zu klären',
   'app.expert': 'Expertenmodus',
   'app.expert.title': 'Zeigt, wie die Ergebnisse zustande kommen: die neun Zähler, die Aufschlüsselung des Speichers, das Design und die JSON-Payloads.',
+  'app.signOut': 'Abmelden',
   'app.theme': 'Erscheinungsbild',
   'app.theme.system': 'System',
   'app.theme.light': 'Hell',
